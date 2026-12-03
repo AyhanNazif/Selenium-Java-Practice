@@ -1,7 +1,8 @@
 package com.example.tests;
 
-import org.example.data.DataProviders;
+import com.example.tests.data.DataProviders;
 import org.example.models.UserInformation;
+import org.example.models.UserLogin;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -10,7 +11,7 @@ public class ExampleTests extends BaseTest {
     @Test
     public void LoginAndOrderOneProductSuccessfully() {
 
-        getPomManager().homePage().login("standard_user", "secret_sauce");
+        getPomManager().homePage().login(UserLogin.STANDARD_USER.getValue(), UserLogin.PASSWORD.getValue());
         Assert.assertTrue(getPomManager().inventoryPage().waitUntilUrlIsShown(baseUrl + "/inventory.html"));
         Assert.assertEquals(getPomManager().mainAttributes().getPageTitle(), "Products");
         getPomManager().inventoryPage().findProductAndAddToCart("Sauce Labs Backpack");
@@ -39,7 +40,7 @@ public class ExampleTests extends BaseTest {
     @Test
     public void LoginAndOrderTwoProductsSuccessfully() {
 
-        getPomManager().homePage().login("standard_user", "secret_sauce");
+        getPomManager().homePage().login(UserLogin.STANDARD_USER.getValue(), UserLogin.PASSWORD.getValue());
         Assert.assertTrue(getPomManager().inventoryPage().waitUntilUrlIsShown(baseUrl + "/inventory.html"));
         Assert.assertEquals(getPomManager().mainAttributes().getPageTitle(), "Products");
         getPomManager().inventoryPage().findProductAndAddToCart("Sauce Labs Backpack");
@@ -75,7 +76,7 @@ public class ExampleTests extends BaseTest {
     @Test(dataProvider = "userInfoData", dataProviderClass = DataProviders.class)
     public void WriteNegativeUserInfoInCheckoutStepOnePage(UserInformation user) {
 
-        getPomManager().homePage().login("standard_user", "secret_sauce");
+        getPomManager().homePage().login(UserLogin.STANDARD_USER.getValue(), UserLogin.PASSWORD.getValue());
         Assert.assertTrue(getPomManager().inventoryPage().waitUntilUrlIsShown(baseUrl + "/inventory.html"));
         Assert.assertEquals(getPomManager().mainAttributes().getPageTitle(), "Products");
         getPomManager().inventoryPage().findProductAndAddToCart("Sauce Labs Backpack");
@@ -93,7 +94,7 @@ public class ExampleTests extends BaseTest {
 
     @Test
     public void AddThreeProductsAndValidateCheckoutTotals() {
-        getPomManager().homePage().login("standard_user", "secret_sauce");
+        getPomManager().homePage().login(UserLogin.STANDARD_USER.getValue(), UserLogin.PASSWORD.getValue());
         Assert.assertTrue(getPomManager().inventoryPage().waitUntilUrlIsShown(baseUrl + "/inventory.html"));
         getPomManager().inventoryPage().findProductAndAddToCart("Sauce Labs Backpack");
         getPomManager().inventoryPage().findProductAndAddToCart("Sauce Labs Bike Light");
@@ -116,7 +117,7 @@ public class ExampleTests extends BaseTest {
 
     @Test
     public void AddProductThenRemoveItFromCart() {
-        getPomManager().homePage().login("standard_user", "secret_sauce");
+        getPomManager().homePage().login(UserLogin.STANDARD_USER.getValue(), UserLogin.PASSWORD.getValue());
         Assert.assertTrue(getPomManager().inventoryPage().waitUntilUrlIsShown(baseUrl + "/inventory.html"));
         getPomManager().inventoryPage().findProductAndAddToCart("Sauce Labs Backpack");
         Assert.assertEquals(getPomManager().mainAttributes().getCartBadgeCount(), "1");
@@ -128,7 +129,7 @@ public class ExampleTests extends BaseTest {
 
     @Test
     public void CheckoutStepOneCancelReturnsToCart() {
-        getPomManager().homePage().login("standard_user", "secret_sauce");
+        getPomManager().homePage().login(UserLogin.STANDARD_USER.getValue(), UserLogin.PASSWORD.getValue());
         Assert.assertTrue(getPomManager().inventoryPage().waitUntilUrlIsShown(baseUrl + "/inventory.html"));
         getPomManager().inventoryPage().findProductAndAddToCart("Sauce Labs Backpack");
         getPomManager().mainAttributes().openCart();
@@ -141,7 +142,7 @@ public class ExampleTests extends BaseTest {
 
     @Test
     public void CheckoutStepTwoCancelReturnsToInventory() {
-        getPomManager().homePage().login("standard_user", "secret_sauce");
+        getPomManager().homePage().login(UserLogin.STANDARD_USER.getValue(), UserLogin.PASSWORD.getValue());
         Assert.assertTrue(getPomManager().inventoryPage().waitUntilUrlIsShown(baseUrl + "/inventory.html"));
         getPomManager().inventoryPage().findProductAndAddToCart("Sauce Labs Backpack");
         getPomManager().mainAttributes().openCart();

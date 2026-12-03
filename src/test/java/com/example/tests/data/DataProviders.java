@@ -1,4 +1,4 @@
-package org.example.data;
+package com.example.tests.data;
 
 import org.example.models.UserInformation;
 import org.testng.annotations.DataProvider;
